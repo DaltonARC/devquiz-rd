@@ -40,3 +40,38 @@ Mensaje literal en ambos casos:
    Commit bloqueado: las líneas añadidas mencionan herramientas de IA:
    ```
    El usuario desactivó el hook pre-commit solo en este repo. Después el commit se hizo sin `--no-verify`.
+
+## 2026-12-15 T1 Base del proyecto
+
+- **Tarea**: T1 del plan, rama `feat/t1-base-proyecto`.
+- **Qué hizo**: base con Vite, React y TypeScript generada con `create-vite@9.4.1` en una carpeta temporal fuera del repo y copiada sin sobrescribir `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/` ni `.claude/`. Se agregó Vitest con jsdom y Testing Library, los scripts `dev`, `build`, `preview`, `test` y `lint`, una pantalla inicial con el título DevQuiz RD, fondo oscuro y el texto Próximamente, una prueba que confirma el título, `.gitignore` y el workflow `.github/workflows/ci.yml` con los jobs `build-test` y `secretos` (gitleaks).
+- **Paquetes aprobados por el dueño** (15): `react`, `react-dom`, `vite`, `@vitejs/plugin-react`, `typescript`, `@types/react`, `@types/react-dom`, `@types/node`, `oxlint`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event` y `@testing-library/dom` (requerido como peer dependency por `@testing-library/react`). El linter es oxlint, el que trae la plantilla. No se instaló nada fuera de esa lista.
+- **Límites que aplicaron**: no se leyeron archivos `.env`; las dependencias se instalaron solo tras la aprobación del dueño; no se borraron archivos; no se tocó `main`; el PR queda para revisión y merge del dueño.
+- **Pruebas** (exit 0 en las tres):
+
+```
+> devquiz-rd@0.0.0 lint
+> oxlint
+```
+
+```
+> devquiz-rd@0.0.0 test
+> vitest run
+
+ RUN  v5.1.2 /home/dalton/devquiz-rd
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+```
+
+```
+> devquiz-rd@0.0.0 build
+> tsc -b && vite build
+
+vite v8.4.4 building client environment for production...
+✓ 16 modules transformed.
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-Dg2A4lnt.css    0.36 kB │ gzip:  0.24 kB
+dist/assets/index-VYZ4sj-Y.js   219.11 kB │ gzip: 68.52 kB
+✓ built in 184ms
+```
